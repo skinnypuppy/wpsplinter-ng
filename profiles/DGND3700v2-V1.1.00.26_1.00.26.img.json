@@ -2,10 +2,10 @@
   "schema": "wpsplinter-ng-profile/1",
   "firmware": "DGND3700v2-V1.1.00.26_1.00.26.img",
   "firmware_sha256": "719f66bc6d13fc450b9f2b54f41172ab889397b63306d37f0c7fab19696c40cc",
-  "generated": "2026-12-25T13:17:22",
+  "generated": "2026-12-25T13:27:34",
   "binaries": [
     {
-      "path": "/tmp/wpsp_ng_kjclca4z/DGND3700v2.bin.extracted/80000/jffs2-root/usr/sbin/wps_monitor",
+      "path": "/tmp/wpsp_ng_zj6tzy30/DGND3700v2.bin.extracted/80000/jffs2-root/usr/sbin/wps_monitor",
       "sha256": "bdb8523ef8cb6899f346b284a8369fc91a9859b21f321472fbc6211836c27ded",
       "arch": "mips",
       "endian": "be",
@@ -454,7 +454,7 @@
       }
     },
     {
-      "path": "/tmp/wpsp_ng_kjclca4z/DGND3700v2.bin.extracted/80000/jffs2-root/lib/libwps.so",
+      "path": "/tmp/wpsp_ng_zj6tzy30/DGND3700v2.bin.extracted/80000/jffs2-root/lib/libwps.so",
       "sha256": "9811ab57b651348d5621d072b5fe0179c0e01460f5ceb964e191349ed8614676",
       "arch": "mips",
       "endian": "be",
@@ -549,7 +549,7 @@
     "hijack_lw_site": 4329580,
     "hijack_jalr": 4329624,
     "binary": "80000/jffs2-root/usr/sbin/wps_monitor",
-    "binary_path": "/tmp/wpsp_ng_kjclca4z/DGND3700v2.bin.extracted/80000/jffs2-root/usr/sbin/wps_monitor"
+    "binary_path": "/tmp/wpsp_ng_zj6tzy30/DGND3700v2.bin.extracted/80000/jffs2-root/usr/sbin/wps_monitor"
   },
   "oracle": {
     "probes": [],

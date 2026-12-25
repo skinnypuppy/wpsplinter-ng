@@ -923,8 +923,13 @@ def main():
             if pres:
                 print("    [static] frag2 preserve: "
                       + ", ".join(f"[{p['off']}]{p['value']}" for p in pres))
-            # auto-fill the exploit block from static analysis
-            if profile["exploit"]["buffer_addr"] is None:
+            # auto-fill the exploit block from static analysis - only when
+            # the layout is verified AND the hijack site was found; anything
+            # less would fabricate an unusable (or harmful) profile
+            complete = (sa.get("layout_verified")
+                        and sa.get("reassembly_fn")
+                        and sa.get("hijack_jalr"))
+            if complete and profile["exploit"]["buffer_addr"] is None:
                 profile["exploit"]["buffer_addr"] = sa["buffer_addr"]
                 profile["exploit"]["status"] = "static-verified"
                 profile["exploit"]["frag2_preserve"] = sa.get("frag2_preserve", [])
@@ -935,6 +940,14 @@ def main():
                 profile["exploit"]["binary"] = os.path.relpath(
                     b, rootdir)
                 profile["exploit"]["binary_path"] = b
+            elif profile["exploit"]["buffer_addr"] is None:
+                profile["exploit"]["status"] = (
+                    "layout-mismatch" if sa.get("sta_base")
+                    else "unverified")
+                if not complete:
+                    print("    [!] incomplete static analysis - exploit "
+                          "block left unverified (status: "
+                          f"{profile['exploit']['status']})")
 
     out = args.output or os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
