@@ -91,7 +91,8 @@ surfaces the exploit as a menu entry in airgeddon's WPA attacks menu
 
 ```bash
 ./airgeddon-plugin/install.sh /usr/share/airgeddon/plugins   # or your clone's plugins dir
-pip install -r requirements.txt
+# deps: distro packages first (see tooling table above); PEP 668 distros:
+# libraries via a venv (uv venv / python3 -m venv), CLI tools via uv/pipx
 ```
 
 The plugin validates python3/scapy/tool paths, then launches WPSplinter with
@@ -102,7 +103,13 @@ the profile. Retarget via environment variables (no plugin edits needed):
 - `WPWPSPLINTER_MODE` — `check` (default) / `rce` / `oracle`
 
 Python dependencies for this repo are pinned in `requirements.txt`
-(`capstone`, `unicorn`, `scapy`).
+(`capstone`, `unicorn`, `scapy`). Install order of preference: **distro
+packages first** (Gentoo/Pentoo: emerge; Debian/Kali: apt — the same applies
+to binwalk/jefferson/sasquatch). If your distro does not package one, note
+that modern distros are PEP 668 externally-managed and plain `pip` will
+refuse: put the libraries (`capstone`, `unicorn`, `scapy`) in a dedicated
+venv (`uv venv` or `python3 -m venv`), and install CLI tools
+(`jefferson`) with `uv tool install` / `pipx install`.
 
 ---
 
