@@ -35,18 +35,28 @@ your own lab router
 | Tool | Stage | Why / notes |
 |---|---|---|
 | `binwalk3` (3.x) | extraction | unwraps `.chk` / `.img` (zip-wrapped) / raw `.bin` and carves the filesystems. The profiler calls it recursively until WPS binaries surface. |
-| `jefferson` | extraction | binwalk's backend for **JFFS2** rootfs (most Broadcom DSL/router builds). Needs to be on `PATH` (`~/.local/bin` counts). |
+| `jefferson` | extraction | binwalk's backend for **JFFS2** rootfs (most Broadcom DSL/router builds). Must be on `PATH` (`~/.local/bin` counts). |
 | `sasquatch` | extraction | needed for **squashfs** rootfs (D-Link and many others). binwalk silently skips squashfs without it — if your extraction finds nothing, this is the usual suspect. |
 | `capstone` (python) | static analysis | the profiler is 100% symbol-free instruction analysis; no Ghidra, no IDA, no r2 needed. |
 | `unicorn` (python, 2.x) | verification | `emu_harness.py` maps the real PT_LOAD segments and executes the real reassembly code against the exploit fragments. |
 | `scapy` (python) | live exploitation | frame injection/sniffing inside WPSplinter itself. |
 | python 3.8+ | all | everything is stdlib + the above. |
 
-Gentoo/Pentoo: `emerge app-misc/binwalk dev-python/capstone dev-python/scapy`
-plus `pip install unicorn jefferson` and build
-[sasquatch](https://github.com/devttys0/sasquatch) from source.
+On **Gentoo/Pentoo, emerge everything — do not pip install into the system**:
+
+```bash
+emerge app-misc/binwalk app-arch/sasquatch sys-fs/jefferson \
+       dev-libs/capstone dev-util/unicorn dev-python/scapy
+```
+
+(`dev-libs/capstone` and `dev-util/unicorn` ship the python bindings; the
+python modules are what `profiler.py`/`emu_harness.py` import.) If `sys-fs/jefferson`
+gives you trouble on your box — as it did on ours — `uv tool install jefferson`
+is a clean fallback that keeps it out of the system python and on `PATH`
+(`~/.local/bin`).
+
 Debian/Kali: `apt install binwalk python3-capstone python3-scapy python3-unicorn`
-plus jefferson/sasquatch.
+plus jefferson/sasquatch (jefferson/sasquatch via pip/uv or built from source).
 
 Extraction quick-check that your toolchain works:
 
