@@ -380,5 +380,30 @@
   "oracle": {
     "probes": [],
     "verified": false
+  },
+  "analysis_notes": {
+    "implementation_generation": "1 (2012 BCM63xx SDK) - differs from gen-2 (DGN2200v4/DGND3700v2)",
+    "eap_wsc_header_len": 16,
+    "reassembly_location": "libwps.so (delegated from wps_monitor)",
+    "libwps_msg_parse_family": "0x92a0 (9 lhu 0x2 EAP-length reads)",
+    "buffer_capacity": 2016,
+    "session_struct": {
+      "ctx_ptr_slot_disp": -32736,
+      "ctx_ptr_value": "0x440000",
+      "sta_ptr_store_off": "0xfb0",
+      "sta_base": "0x440780 (static BSS)",
+      "capacity_field": "STA+0x810 (= 0x7e0)",
+      "buffer_ptr_field": "STA+0x824 (runtime-assigned, caller-provided)",
+      "second_ctx_slot": "P+0x17f0 (second session struct)",
+      "ethertype_check": "lhu 0xc -> ntohs -> 0x888e at wps_monitor 0x41a2e0",
+      "dispatcher": "wps_monitor 0x41a2a4 (returns 0x1009 on non-EAPOL)",
+      "delegate_call": "wps_monitor 0x41a278 GOT -0x7e54: f(*(STA+0x824), msg, msg+0x10, STA+0x30, &cap, 2)"
+    },
+    "port_requirements": [
+      "RE libwps 0x92a0-family reassembly copy + bounds check",
+      "confirm declared_len handling (0x1018 constant passed at libwps 0xa414)",
+      "payload framing: 16-byte header (vs 14), capacity 0x7e0 (vs 0x800)",
+      "buffer address is runtime-assigned -> live oracle REQUIRED"
+    ]
   }
 }
