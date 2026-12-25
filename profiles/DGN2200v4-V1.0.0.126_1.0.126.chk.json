@@ -2,10 +2,10 @@
   "schema": "wpsplinter-ng-profile/1",
   "firmware": "DGN2200v4-V1.0.0.126_1.0.126.chk",
   "firmware_sha256": "0ea902fe2b4d80d9499d8bbc86966e8e5366bb9e985e371f20c5b117c54cec21",
-  "generated": "2026-12-25T09:10:03",
+  "generated": "2026-12-25T13:17:19",
   "binaries": [
     {
-      "path": "/tmp/wpsp_ng_9gs552i_/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/usr/sbin/wpsd",
+      "path": "/tmp/wpsp_ng_2088mp8l/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/usr/sbin/wpsd",
       "sha256": "9ccaa473455f07d2d461ceab99cbc32d0be6246ba6019fe170dd757719b4d1da",
       "arch": "mips",
       "endian": "be",
@@ -38,13 +38,12 @@
         "gp_evidence": 9,
         "struct_offset_hits": {},
         "layout_verified": false,
-        "ctx_slot_disp": null,
-        "ctx_sta_store_off": null,
+        "ctx_layout_candidates": [],
         "sta_ptr_store_sites": []
       }
     },
     {
-      "path": "/tmp/wpsp_ng_9gs552i_/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/lib/libwps.so",
+      "path": "/tmp/wpsp_ng_2088mp8l/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/lib/libwps.so",
       "sha256": "a8532925b1e92ce47b12e3df5d3a9a80378d714ccef29e2d2e0744f8cbbf0156",
       "arch": "mips",
       "endian": "be",
@@ -110,13 +109,12 @@
           "aux_0x1054": 2
         },
         "layout_verified": false,
-        "ctx_slot_disp": null,
-        "ctx_sta_store_off": null,
+        "ctx_layout_candidates": [],
         "sta_ptr_store_sites": []
       }
     },
     {
-      "path": "/tmp/wpsp_ng_9gs552i_/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/bin/wps_monitor",
+      "path": "/tmp/wpsp_ng_2088mp8l/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/bin/wps_monitor",
       "sha256": "db9896b53d1b25f108f7c8d8c7734bf8574ea537c76d7b2a288ee44b2f14296f",
       "arch": "mips",
       "endian": "be",
@@ -328,18 +326,224 @@
           "aux_0x2ef4": 195
         },
         "layout_verified": true,
-        "ctx_slot_disp": -32120,
-        "ctx_sta_store_off": 12020,
-        "sta_ptr_store_sites": [
-          4331908
+        "ctx_layout_candidates": [
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0xb64",
+            "sta_k": "0x800",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450800",
+            "buffer_addr": "0x451014",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0xd650",
+            "sta_k": "0x1012",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x451012",
+            "buffer_addr": "0x451826",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x810",
+            "sta_k": "0x7de",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x4507de",
+            "buffer_addr": "0x450ff2",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x2ef4",
+            "sta_k": "0x1ea0",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x451ea0",
+            "buffer_addr": "0x4526b4",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1050",
+            "sta_k": "0x576",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450576",
+            "buffer_addr": "0x450d8a",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x3730",
+            "sta_k": "0x2f00",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x452f00",
+            "buffer_addr": "0x453714",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x81c",
+            "sta_k": "0x800",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450800",
+            "buffer_addr": "0x451014",
+            "score": "0x3"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0xd610",
+            "sta_k": "0x4",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450004",
+            "buffer_addr": "0x450818",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x13a8",
+            "sta_k": "0x1",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450001",
+            "buffer_addr": "0x450815",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x13ec",
+            "sta_k": "0x1",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450001",
+            "buffer_addr": "0x450815",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1440",
+            "sta_k": "0x1",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450001",
+            "buffer_addr": "0x450815",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1e20",
+            "sta_k": "0x1",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450001",
+            "buffer_addr": "0x450815",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1040",
+            "sta_k": "0x1",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450001",
+            "buffer_addr": "0x450815",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x101c",
+            "sta_k": "0x22",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450022",
+            "buffer_addr": "0x450836",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7a7c",
+            "store_off": "0x1028",
+            "sta_k": "0x0",
+            "ctx_ptr_value": "0x43b180",
+            "sta_base": "0x43b180",
+            "buffer_addr": "0x43b994",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x102c",
+            "sta_k": "0x0",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450000",
+            "buffer_addr": "0x450814",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1018",
+            "sta_k": "0xe",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x45000e",
+            "buffer_addr": "0x450822",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1018",
+            "sta_k": "0x0",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450000",
+            "buffer_addr": "0x450814",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x101c",
+            "sta_k": "0x0",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450000",
+            "buffer_addr": "0x450814",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1020",
+            "sta_k": "0x0",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450000",
+            "buffer_addr": "0x450814",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x101c",
+            "sta_k": "0x10",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450010",
+            "buffer_addr": "0x450824",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7e58",
+            "store_off": "0x1014",
+            "sta_k": "0x0",
+            "ctx_ptr_value": "0x419c24",
+            "sta_base": "0x419c24",
+            "buffer_addr": "0x41a438",
+            "score": "0x0"
+          },
+          {
+            "ctx_disp": "-0x7fe0",
+            "store_off": "0x1038",
+            "sta_k": "0x1",
+            "ctx_ptr_value": "0x450000",
+            "sta_base": "0x450001",
+            "buffer_addr": "0x450815",
+            "score": "0x0"
+          }
         ],
-        "ctx_ptr_slot": 4519936,
+        "ctx_disp": -32736,
+        "store_off": 12020,
+        "sta_k": 7840,
         "ctx_ptr_value": 4521984,
-        "sta_offset_in_ctx": 7840,
         "sta_base": 4529824,
-        "store_site": 4331908,
         "buffer_addr": 4531892,
-        "ctx_slot_consistent": true,
+        "score": 3,
+        "confirm": 4,
+        "ctx_sta_store_off": 12020,
         "reassembly_fn": 4329216,
         "buf_addiu_site": 4329392,
         "hijack_lw_site": 4329964,
@@ -385,7 +589,7 @@
     "hijack_lw_site": 4329964,
     "hijack_jalr": 4330008,
     "binary": "3A/jffs2-root/bin/wps_monitor",
-    "binary_path": "/tmp/wpsp_ng_9gs552i_/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/bin/wps_monitor"
+    "binary_path": "/tmp/wpsp_ng_2088mp8l/DGN2200v4-V1.0.0.126_1.0.126.chk.extracted/3A/jffs2-root/bin/wps_monitor"
   },
   "oracle": {
     "probes": [],
