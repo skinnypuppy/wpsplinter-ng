@@ -210,6 +210,16 @@ All symbol-free — works on stripped binaries:
 - The emulator verifies the exploit **logic** against the real code, not the
   real hardware. Runtime state (heap layout, NVRAM contents) can still
   differ. That is what check → oracle → rce escalation is for.
+- **Runtime unknowns, honestly**: the FRAG_ACK callback was stubbed in
+  emulation (the live tool already paces the real exchange, so risk is low
+  and failure is clean — frag2 simply never sends); concurrent WPS sessions
+  are near-zero on a lab AP (the session struct is a global singleton);
+  scheduling differences are low-risk (the reassembly copy completes in
+  microseconds). These fail *clean* — silence, not a bricked session — and
+  cost a retry. The pre-flight checklist in the airgeddon-plugins
+  wpsplinter kit README covers the environmental preconditions (right
+  build, WPS enabled, not locked, target aired alone) which are the actual
+  dominant failure sources.
 - Struct layouts are Broadcom SDK internals; vendors that forked the SDK
   heavily (or shipped their own WPS stack) are out of scope.
 
