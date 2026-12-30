@@ -18,8 +18,18 @@ plugin_minimum_ag_affected_version="12.01"
 plugin_maximum_ag_affected_version=""
 plugin_distros_supported=("*")
 
-#Path to WPSplinter.py (override with WPWPSPLINTER_TOOL env var)
-WPWPSPLINTER_TOOL="${WPWPSPLINTER_TOOL:-/home/hacker/tools/wifi/WPSplinter/WPSplinter.py}"
+#Path to WPSplinter.py (override with WPWPSPLINTER_TOOL env var). Default:
+#search common clone locations and PATH for WPSplinter.py.
+WPWPSPLINTER_TOOL="${WPWPSPLINTER_TOOL:-}"
+if [ -z "${WPWPSPLINTER_TOOL}" ]; then
+	for cand in "$HOME/WPSplinter/WPSplinter.py" "$HOME/tools/wifi/WPSplinter/WPSplinter.py" 		/opt/WPSplinter/WPSplinter.py /usr/local/share/WPSplinter/WPSplinter.py; do
+		if [ -f "${cand}" ]; then WPWPSPLINTER_TOOL="${cand}"; break; fi
+	done
+	if [ -z "${WPWPSPLINTER_TOOL}" ] && command -v WPSplinter.py >/dev/null 2>&1; then
+		WPWPSPLINTER_TOOL="$(command -v WPSplinter.py)"
+	fi
+	: "${WPWPSPLINTER_TOOL:=WPSplinter.py}"
+fi
 
 #wpsplinter-ng tooling dir (profiler.py / emu_harness.py). Searched in this
 #order: WPWPSPLINTER_NG_DIR, the plugin dir, then common clones.
