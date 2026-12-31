@@ -105,7 +105,6 @@ class ELF:
 
     def program_headers(self):
         """Yield (p_type, p_offset, p_vaddr, p_filesz, p_memsz)."""
-        d = self.data
         if self.is64:
             e_phoff = self.u64(0x20)
             e_phentsize = self.u16(0x36)
@@ -168,7 +167,7 @@ class ELF:
         symtab = ents[DT_SYMTAB]
         strtab = ents[DT_STRTAB]
         strsz = ents.get(DT_STRSZ, 0)
-        syment = ents.get(DT_SYMENT, 16 if self.is64 else 16)
+        syment = ents.get(DT_SYMENT, 16)
         count = self._sym_count(ents, symtab, strtab)
         out = []
         for i in range(count):
@@ -208,7 +207,6 @@ class ELF:
                 nbuckets = self.u32(g)
                 symoffset = self.u32(g + 4)
                 bloom_size = self.u32(g + 8)
-                bloom_shift = self.u32(g + 12)
                 buckets_off = g + 16 + bloom_size * 4
                 buckets = [self.u32(buckets_off + i * 4) for i in range(nbuckets)]
                 if not buckets:
@@ -308,7 +306,7 @@ def analyze_candidate(elf, path):
         "buffer_candidates": [],
         "static_analysis": {},
     }
-    for p_type, p_offset, p_vaddr, p_filesz, p_memsz in elf.program_headers():
+    for p_type, _p_offset, p_vaddr, p_filesz, p_memsz in elf.program_headers():
         if p_type == PT_LOAD and p_memsz > 0:
             info["segments"].append({
                 "vaddr": p_vaddr, "filesz": p_filesz, "memsz": p_memsz,
@@ -316,7 +314,7 @@ def analyze_candidate(elf, path):
             })
     syms = elf.exported_symbols()
     marker_syms = {}
-    for name, value, st_info in syms:
+    for name, value, _st_info in syms:
         if any(m in name for m in ("m8sta", "reg_msg", "state_machine", "wps")):
             info["symbols"][name] = value
         for marker in WPS_MARKERS:
@@ -615,26 +613,26 @@ def derive_ctx_slot_off(elf, gp):
         src = sw_ins.operands[0].reg
         base = sw_ins.operands[1].mem.base
         ctx_disp = sta_k = None
-        for I in reversed(ins_list[:-1]):
-            if len(I.operands) < 2:
+        for insn in reversed(ins_list[:-1]):
+            if len(insn.operands) < 2:
                 continue
-            d0 = I.operands[0]
+            d0 = insn.operands[0]
             if d0.type != MO.MIPS_OP_REG or d0.reg not in (base, src):
                 continue
-            if I.mnemonic == "lw" and len(I.operands) == 2:
-                mem = I.operands[1]
+            if insn.mnemonic == "lw" and len(insn.operands) == 2:
+                mem = insn.operands[1]
                 if (mem.type == MO.MIPS_OP_MEM and
                         mem.mem.base == MO.MIPS_REG_GP):
                     ctx_disp = mem.mem.disp
                     if d0.reg == src and sta_k is None:
                         sta_k = 0
                     break
-            if (I.mnemonic in ("addiu", "addi") and len(I.operands) == 3 and
-                    I.operands[1].type == MO.MIPS_OP_REG and
+            if (insn.mnemonic in ("addiu", "addi") and len(insn.operands) == 3 and
+                    insn.operands[1].type == MO.MIPS_OP_REG and
                     d0.reg == src):
-                imm = I.operands[2].imm
+                imm = insn.operands[2].imm
                 sta_k = imm - 0x10000 if imm & 0x8000 else imm
-                src = I.operands[1].reg
+                src = insn.operands[1].reg
         if ctx_disp is None or sta_k is None or gp is None:
             continue
         # resolve P from the .data initializer at gp+ctx_disp
@@ -652,14 +650,13 @@ def derive_ctx_slot_off(elf, gp):
         # score: the real session-open site memsets the struct just before
         # (addiu $6, $zero, SIZE with SIZE >= 0x400)
         score = 1 if sta_k >= 0x400 else 0
-        for I in ins_list[:-1]:
-            if (I.mnemonic in ("addiu", "addi") and len(I.operands) == 3 and
-                    I.operands[1].type == MO.MIPS_OP_REG and
-                    I.operands[1].reg == MO.MIPS_REG_ZERO and
-                    I.operands[2].imm >= 0x400):
+        for insn in ins_list[:-1]:
+            if (insn.mnemonic in ("addiu", "addi") and len(insn.operands) == 3 and
+                    insn.operands[1].type == MO.MIPS_OP_REG and
+                    insn.operands[1].reg == MO.MIPS_REG_ZERO and
+                    insn.operands[2].imm >= 0x400):
                 score += 2
                 break
-        key = (ctx_disp, disp, sta_k)
         if any(o["ctx_disp"] == ctx_disp and o["store_off"] == disp
                and o["sta_k"] == sta_k for o in out):
             continue
@@ -689,10 +686,10 @@ def _confirm_slot(elf, store_off, buf_sites, max_gap=10):
             continue
         code = elf.data[max(0, off - 0x30):off + 4]
         ins_list = list(md.disasm(code, site - (len(code) & ~3) + 4))
-        for I in reversed(ins_list[:-1]):
-            if (I.mnemonic == "lw" and len(I.operands) == 2 and
-                    I.operands[1].type == MO.MIPS_OP_MEM and
-                    I.operands[1].mem.disp == store_off):
+        for insn in reversed(ins_list[:-1]):
+            if (insn.mnemonic == "lw" and len(insn.operands) == 2 and
+                    insn.operands[1].type == MO.MIPS_OP_MEM and
+                    insn.operands[1].mem.disp == store_off):
                 hits += 1
                 break
     return hits
@@ -782,7 +779,7 @@ def extract_firmware(fw_path, workdir, max_depth=4):
     target = fw_path
     rootdir = None
     processed = set()
-    for depth in range(max_depth):
+    for _depth in range(max_depth):
         r = subprocess.run([cmd, "-e", "-C", workdir, target],
                            capture_output=True, text=True, timeout=600)
         if r.returncode != 0 and not os.listdir(workdir):

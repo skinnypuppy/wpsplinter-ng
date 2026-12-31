@@ -154,19 +154,19 @@ def discover_external_calls(elf_data, segments, fn_addr, window=0x400):
     code = elf_data[off:end]
     ins = list(md.disasm(code, fn_addr))
 
-    def dst_reg(I):
-        if I.operands and I.operands[0].type == MO.MIPS_OP_REG:
-            return I.operands[0].reg
+    def dst_reg(insn):
+        if insn.operands and insn.operands[0].type == MO.MIPS_OP_REG:
+            return insn.operands[0].reg
         return None
 
     calls = []
     seen = set()
-    for i, I in enumerate(ins):
-        if I.mnemonic != "jalr" or not I.operands:
+    for i, insn in enumerate(ins):
+        if insn.mnemonic != "jalr" or not insn.operands:
             continue
-        if I.operands[0].type != MO.MIPS_OP_REG:
+        if insn.operands[0].type != MO.MIPS_OP_REG:
             continue
-        target = I.operands[0].reg
+        target = insn.operands[0].reg
         slot_disp = None
         table_k = 0
         for j in range(i - 1, max(-1, i - 12), -1):

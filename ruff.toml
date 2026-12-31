@@ -1,0 +1,28 @@
+line-length = 130
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "B", "SIM", "PL", "RUF"]
+ignore = [
+    "UP031",   # printf-style formatting used deliberately throughout
+    "UP032",   # ditto - f-string conversion churn not wanted
+    "SIM115",  # open() without context: log tails run for process lifetime
+    "BLE001",  # blind except is intentional in cleanup/signal paths
+    "PLW1510", # subprocess check=False is intentional for best-effort cmds
+    "PLR0912", # many branches OK in attack command functions
+    "PLR0913", # many args OK
+    "PLR0915", # many statements OK
+    "PLR0917", # positional arg count - internal APIs
+    "PLR2004", # magic values common in protocol parsing
+    "RUF005",  # [a] + list() is fine and matches existing style
+    "SIM105",  # try/except/pass clearer than contextlib.suppress here
+    "PLC0415", # lazy imports (glob/json) deliberate in helpers
+    "PLW0603", # module-level SHUTDOWN_FLAG set from signal handlers
+    "S110",    # try/except/pass: best-effort cleanup in tooling scripts
+    "RUF013",  # implicit Optional: standalone scripts, no strict typing
+    "UP009",   # utf-8 coding lines kept for older interpreters
+    "I001",    # import order churn not worth the diff in shipped plugins
+]
+
+[lint.per-file-ignores]
+"eaphammer-ng-tui" = ["E501"]
